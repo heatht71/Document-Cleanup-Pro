@@ -1,0 +1,243 @@
+Style.css
+/* =================== 1. CORE VARIABLES &amp; RESET =================== */
+:root {
+--primary-cyan: #00e5ff;
+--primary-blue: #0088ff;
+--bg-dark: #0f0c29;
+--glass-bg: rgba(255, 255, 255, 0.08);
+--glass-border: rgba(255, 255, 255, 0.1);
+--transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+background: var(--bg-dark);
+color: white;
+font-family: &#39;Poppins&#39;, &#39;Segoe UI&#39;, Roboto, sans-serif;
+
+overflow-x: hidden;
+line-height: 1.6;
+}
+/* =================== 2. SECTIONS =================== */
+.section {
+min-height: 100vh;
+padding: 100px 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+scroll-margin-top: 100px;
+}
+.hero { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+.features{background: linear-gradient(to right, #100b1a 0%, #4c1d3b 50%, #100b1a 100%);}
+.about{background-image: linear-gradient(135deg, #00416A 10%, #E4E5E6 100%);}
+.demo { background: linear-gradient(135deg, #000046, #1cb5e0); }
+.results { background: linear-gradient(135deg, #134e5e, #71b280); }
+.contact {background-image: linear-gradient(135deg, #3D0C11 10%, #D80032 100%);}
+/* =================== 3. GLASS CARD =================== */
+.glass-card {
+background: var(--glass-bg);
+backdrop-filter: blur(16px);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 40px;
+max-width: 900px;
+width: 100%;
+text-align: center;
+transition: var(--transition);
+}
+.glass-card:hover {
+transform: translateY(-5px);
+border-color: rgba(0, 229, 255, 0.3);
+}
+/* =================== 4. NAVBAR =================== */
+.navbar {
+    min-height: 80px;
+    background: rgba(15, 12, 41, 0.8) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    /* This allows the glow to spill out of the navbar */
+    overflow: visible !important; 
+}
+.profile-logo {
+width: 42px;
+height: 42px;
+background: #00e5ff;
+color: #000;
+border-radius: 50%;
+font-weight: 800;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+transition: var(--transition);
+}
+
+/* =================== 4. NAVBAR (FIXED FOR GLOW) =================== */
+
+
+/* =================== 5. BUTTONS (BRIGHT CYAN MATCH) =================== */
+/* =================== 5. BUTTONS (ULTRA-GLOW) =================== */
+.primary-btn {
+    display: inline-block; /* Helps with shadow rendering */
+    background: #00e5ff;
+    color: #000000;
+    font-weight: 800;
+    border-radius: 50px;
+    padding: 12px 35px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: var(--transition);
+    position: relative;
+    z-index: 10; /* Higher z-index to stay above section backgrounds */
+    
+    /* Stronger base shadow using multiple layers */
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.8), 
+                0 0 20px rgba(0, 229, 255, 0.4);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: #ffffff;
+    /* Hover glow needs to be massive to override the animation */
+    box-shadow: 0 0 40px #00e5ff, 0 0 60px rgba(0, 229, 255, 0.6) !important;
+}
+
+.glow { 
+    /* Reduced speed to 2s to make the "breathing" more obvious */
+    animation: glowPulse 2s infinite ease-in-out; 
+}
+
+@keyframes glowPulse {
+    0% { 
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); 
+    }
+    50% { 
+        /* Three layers: Sharp inner glow, medium aura, and massive outer fog */
+        box-shadow: 0 0 20px #00e5ff, 
+                    0 0 40px rgba(0, 229, 255, 0.8), 
+                    0 0 70px rgba(0, 229, 255, 0.4); 
+    }
+    100% { 
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); 
+    }
+}
+}
+/* =================== 6. IMAGE COMPARISON (FINAL MATCH) =================== */
+.results .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+}
+
+.compare-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px; 
+    height: 500px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #000;
+    /* Clean look without a double border */
+    border: 1px solid var(--glass-border); 
+}
+
+.compare-container img {
+    width: 100%;
+    height: 100%;
+    /* This prevents the "100" image from looking stretched */
+    object-fit: contain; 
+}
+
+/* Overlay = ORIGINAL IMAGE + DIVIDER LINE */
+#original-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    /* This is the cyan line seen in your result image */
+    border-right: 3px solid var(--primary-cyan); 
+    z-index: 2;
+    box-shadow: 5px 0 15px rgba(0, 229, 255, 0.3);
+}
+
+/* The Invisible Slider */
+#image-range {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 10;
+}
+
+/* Pulsating Handle Fix */
+.pulsate-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    background: var(--primary-cyan);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(0, 229, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+}
+
+/* Metric styling matching your screenshot */
+.results h4 {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left;
+}/* =================== 7. FULLSCREEN MODE =================== */
+body.fullscreen-mode {
+overflow: hidden;
+}
+body.fullscreen-mode .results {
+position: fixed;
+inset: 0;
+z-index: 9999;
+background: #000;
+}
+body.fullscreen-mode .compare-container {
+width: 95vw;
+height: 85vh;
+max-width: none;
+}
+/* =================== 8. ALERTS =================== */
+.alert {
+background: rgba(15,12,41,0.9);
+border: 1px solid var(--primary-cyan);
+color: white;
+border-radius: 12px;
+margin-top: 20px;
+}
+/* =================== 9. for dashboard =================== */
+.neumorphic-dropdown {
+background: #1f1f1f;
+border-radius: 12px;
+box-shadow: 5px 5px 15px #0d0d0d, -5px -5px 15px #2a2a2a;
+padding: 10px;
+}
+.neumorphic-dropdown a {
+color: white;
+}

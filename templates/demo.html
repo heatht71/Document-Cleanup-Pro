@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="vh-100 d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="glass-card text-center animate__animated animate__fadeIn" id="upload-container">
+                    <i class="fas fa-file-upload fa-3x mb-3 text-info"></i>
+                    <h2 class="mb-4">Restore Your Document</h2>
+                    <p class="text-muted mb-4">Upload a noisy scan (JPG/PNG) to clean it using our Deep Learning model.</p>
+                    
+                    <form action="/run_denoising" method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+                        <div class="custom-file mb-3">
+                            <input type="file" name="file" class="custom-file-input" id="customFile" required>
+                            <label class="custom-file-label text-left" for="customFile" style="background: rgba(255,255,255,0.1); color: white;">Choose file...</label>
+                        </div>
+                        <button type="submit" class="btn btn-info btn-block btn-lg mt-3 shadow">
+                            <i class="fas fa-magic mr-2"></i>Run Denoising
+                        </button>
+                    </form>
+                </div>
+
+                <div id="loader" style="display:none;" class="text-center animate__animated animate__pulse animate__infinite">
+                    <div class="spinner-grow text-info" style="width: 3rem; height: 3rem;" role="status"></div>
+                    <h3 class="mt-4">AI Processing...</h3>
+                    <p>Our neural network is reconstructing your document pixels.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.querySelector('.custom-file-input').addEventListener('change', function(e) {
+        var fileName = document.getElementById("customFile").files[0].name;
+        var nextSibling = e.target.nextElementSibling;
+        nextSibling.innerText = fileName;
+    });
+
+    function showLoader() {
+        document.getElementById('upload-container').classList.add('animate__animated', 'animate__fadeOut');
+        setTimeout(() => {
+            document.getElementById('upload-container').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+        }, 500);
+    }
+</script>
+{% endblock %}

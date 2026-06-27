@@ -1,0 +1,277 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#home">✨ CleanDoc AI</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Feature</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#demo">AI Demo</a></li>
+                <li class="nav-item"><a class="nav-link" href="#results">Result</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+
+            <ul class="navbar-nav ml-auto align-items-center">
+                {% if session.get('user_id') %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                        <div class="profile-logo">
+                            {{ session['username'][0].upper() }}
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right neumorphic-dropdown">
+                        <h6 class="dropdown-header text-info">
+                            Hi, {{ session['username'] }}
+                        </h6>
+                        <a class="dropdown-item text-white" href="/profile" "primary-btn glow">📊 My Dashboard</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="/logout">Logout</a>
+                    </div>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <button class="primary-btn glow" data-toggle="modal" data-target="#authModal">
+                        Login / Sign Up
+                    </button>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="section hero">
+    <div class="glass-card text-center animate__animated animate__fadeIn">
+        <h1 class="display-3 font-weight-bold">CleanDoc AI</h1>
+        <p class="lead">Advanced Neural Image Reconstruction & Denoising</p>
+        <a href="#demo" class="primary-btn glow mt-3">Get Started</a>
+    </div>
+</section>
+
+<!-- ================= FEATURE ================= -->
+<section id="features" class="section features">
+    <div class="container text-center text-white">
+        <h2 class="mb-5">Why Choose CleanDoc?</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="glass-card h-100">
+                    <h3 class="text-info">Dual Mode AI</h3>
+                    <p>Toggle between Full Color restoration and High-Contrast B&W binarization.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="glass-card h-100">
+                    <h3 class="text-info">Real-time Metrics</h3>
+                    <p>Instant PSNR calculation to verify mathematical improvement.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="glass-card h-100">
+                    <h3 class="text-info">Premium Privacy</h3>
+                    <p>Encrypted processing and secure downloads for registered users.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section about">
+    <div class="container">
+        <div class="glass-card text-left row align-items-center">
+            <div class="col-md-6">
+                <h2>Our Technology</h2>
+                <p class="mt-3">CleanDoc uses a <strong>Convolutional Autoencoder (CAE)</strong> architecture. The "Encoder" compresses the noise away, and the "Decoder" reconstructs data with high fidelity.</p>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 bg-dark rounded border border-info shadow-lg">
+                    <h5 class="text-info mb-3">Model Specifications</h5>
+                    <ul class="list-unstyled text-white">
+                        <li>🧬 <strong>Architecture:</strong> Deep CAE</li>
+                        <li>📚 <strong>Layers:</strong> 12 Convolutional Layers</li>
+                        <li>⚡ <strong>Latency:</strong> ~200ms per scan</li>
+                        <li>📉 <strong>Loss Function:</strong> MSE + SSIM Hybrid</li>
+                        <li>⚠️ <strong>PSNR < 20 dB:</strong> Poor quality</li>
+                        <li>✅ <strong>PSNR 25 – 35 dB:</strong> Good reconstruction</li>
+                        <li>🏆 <strong>PSNR > 40 dB:</strong> Excellent</li>
+                        <li>🎯 <strong>SSIM 1.0:</strong> Perfect structural match</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= DEMO ================= -->
+<section id="demo" class="section demo">
+    <div class="container row justify-content-center mx-auto">
+        <div class="col-md-8 text-center">
+            <div class="glass-card">
+                <h3>Try the AI Demo</h3>
+
+                <form action="/run_denoising" method="POST" enctype="multipart/form-data">
+                    <input type="file" name="file"
+                           class="form-control mb-3 bg-transparent text-white" required>
+
+                    <button type="submit" class="primary-btn glow w-100"
+                            onclick="this.innerHTML='Processing…';">
+                        Run Denoising
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal fade" id="authModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card p-3">
+            <ul class="nav nav-pills nav-justified mb-4">
+                <li class="nav-item">
+                    <a class="nav-link active" data-toggle="pill" href="#loginTab">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="pill" href="#signupTab">Sign Up</a>
+                </li>
+            </ul>
+
+            <div class="tab-content text-white">
+                <!-- LOGIN -->
+                <div class="tab-pane fade show active" id="loginTab">
+                    <form action="/login" method="POST">
+                        Email
+                        <input type="email" name="email"
+                               class="form-control mb-2 bg-dark text-white" required>
+
+                        Password
+                        <input type="password" name="password"
+                               class="form-control mb-3 bg-dark text-white" required>
+
+                        <button class="primary-btn w-100">Login</button>
+                    </form>
+                </div>
+
+                <!-- SIGNUP -->
+                <div class="tab-pane fade" id="signupTab">
+                    <form action="/signup" method="POST">
+                        Username
+                        <input type="text" name="username"
+                               class="form-control mb-2 bg-dark text-white" required>
+
+                        Email
+                        <input type="email" name="email"
+                               class="form-control mb-2 bg-dark text-white" required>
+
+                        Password
+                        <input type="password" name="password"
+                               class="form-control mb-2 bg-dark text-white" required>
+
+                        Confirm Password
+                        <input type="password" name="confirm_password"
+                               class="form-control mb-3 bg-dark text-white" required>
+
+                        <button class="primary-btn w-100">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= RESULTS ================= -->
+{% if cleaned_img %}
+<section id="results" class="section results">
+    <div class="container">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between mb-3">
+                <h2>Analysis Result</h2>
+            </div>
+
+            <div class="compare-container" style="position:relative;">
+                <img src="{{ url_for('static', filename='results/' + cleaned_img) }}"
+                     style="width:100%;">
+
+                <div id="original-overlay" style="position:absolute;top:0;left:0;width:50%;overflow:hidden;">
+                    <img src="{{ url_for('static', filename='uploads/' + original_img) }}"
+                         style="width:100%;">
+                </div>
+
+                <input type="range" min="0" max="100" value="50"
+                       id="image-range"
+                       style="position:absolute;top:0;width:100%;height:100%;opacity:0;">
+            </div>
+
+<h4 style="color: #ffffff; font-weight: bold; margin-bottom: 5px; text-align:left">
+                    PSNR: <span style="color: #00ffcc;">{{ psnr }} dB</span>
+                </h4>
+                <h4 style="color: #ffffff; font-weight: bold; margin-bottom: 20px;text-align:left">
+                    SSIM: <span style="color: #00ffcc;">{{ ssim }}</span>
+                </h4>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('download', filename=cleaned_img) }}"
+                   class="primary-btn glow mt-2">📥 Download</a>
+            {% else %}
+                    <button class="primary-btn glow" data-toggle="modal" data-target="#authModal">
+                        Login to download
+                    </button>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ================= DASHBOARD ================= -->
+<!--<section id="user-dashboard" class="section dashboard">
+    <div class="container">
+        <div class="glass-card">
+            <h3 class="text-info mb-3">Metric History</h3>
+            <canvas id="historyChart"></canvas>
+        </div>
+    </div>
+</section>
+-->
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section contact">
+    <div class="glass-card col-md-7 mx-auto">
+        <h4><p><strong>Name:</strong> Heath Thakker</p>
+        <p><strong>Teacher:</strong> Mr. Manish Singh</p>
+        <p><strong>Roll No:</strong> FDMSCAI018</p>
+        <p><strong>Project Name :</strong> Denoising Autoencoder for 
+                         Document Image Cleanup</p>
+    </h4></div>
+</section>
+
+<script>
+const slider = document.getElementById('image-range');
+const overlay = document.getElementById('original-overlay');
+
+if (slider && overlay) {
+    slider.addEventListener('input', e => {
+        overlay.style.width = e.target.value + '%';
+    });
+}
+
+function toggleFullscreen() {
+    document.body.classList.toggle('fullscreen-mode');
+}
+
+window.onload = function() {
+    {% if cleaned_img %}
+        document.getElementById("results").scrollIntoView({ behavior: "smooth" });
+    {% endif %}
+};
+
+</script>
+
+{% endblock %}
